@@ -1,1 +1,1 @@
-Usb.Net and Hid.Net are designed to be used in a similar fashion to the [Request/Response pattern] (https://en.wikipedia.org/wiki/Request%E2%80%93response).
+Usb.Net and Hid.Net are designed to be used in a similar fashion to the [Request/Response pattern](https://en.wikipedia.org/wiki/Request%E2%80%93response).
