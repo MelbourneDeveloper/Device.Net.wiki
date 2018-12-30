@@ -20,6 +20,7 @@ Then, you can use the Device manager to get a list of connected devices.
 ```
 **Output:**
 > \\?\usb#vid_1209&pid_53c1&mi_00#6&3344a6c7&1&0000#{dee824ef-729b-4a0e-9c14-b7117d33a817}
+
 > \\?\hid#vid_1209&pid_53c1&mi_01#7&317d5c08&0&0000#{4d1e55b2-f16f-11cf-88cb-001111000030}
 
 
