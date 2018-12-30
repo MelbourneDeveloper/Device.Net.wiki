@@ -11,7 +11,7 @@ Seeing that data is all written in binary, you will probably be required to seri
 This code takes an object of a known type, and converts it a data array before sending it to the device:
 
 ```cs
-    private async Task WriteAsync(object msg)
+        private async Task WriteAsync(object msg)
         {
             Logger.Log($"Write: {msg}", null, LogSection);
 
@@ -62,7 +62,7 @@ This code takes an object of a known type, and converts it a data array before s
             }
 
             _LastWrittenMessage = msg;
-    }
+        }
 ```
 [Code Reference](https://github.com/MelbourneDeveloper/Trezor.Net/blob/1bda7c43a80178419e1f503396977611a31792b6/src/Trezor.Net/Manager/TrezorManagerBase.cs#L172)
 
