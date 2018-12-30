@@ -33,6 +33,7 @@ As you can see above, these are unique Ids that will allow you to construct IDev
 
 Alternatively, you can allow the factory class to create your devices like this. This is generally the easier option.
 
+```cs
     //Define the types of devices to search for.
     var deviceDefinitions = new List<DeviceDefinition>
     {
@@ -45,3 +46,4 @@ Alternatively, you can allow the factory class to create your devices like this.
     {
         await trezorDevice.InitializeAsync();
     }
+```
