@@ -6,6 +6,19 @@ The libraries expect you to send data in the form of an array of bytes, and anot
 
 To write data, call the [WriteAndReadAsync](https://github.com/MelbourneDeveloper/Device.Net/blob/c91415192e516f4fd5e092dfdb76cc467169a300/src/Device.Net/DeviceBase.cs#L46) method with your array of data. If the class inherits from DeviceBase, the method will be thread safe. You can safely call it and processing will occur in order. It should happen in a first in, first out fashion. If you use the WriteAsync, or ReadAsync methods, thread safety is not guaranteed. 
 
+Here is a very basic example:
+
+```cs
+    //Create a buffer with 3 bytes (initialize)
+    var buffer = new byte[64];
+    buffer[0] = 0x3f;
+    buffer[1] = 0x23;
+    buffer[2] = 0x23;
+
+    //Write the data to the device and get the response
+    var readBuffer = await trezorDevice.WriteAndReadAsync(buffer);
+```
+
 Seeing that data is all written in binary, you will probably be required to serialize or deserialize the data in some way. Google's [Protocol Buffers](https://developers.google.com/protocol-buffers/) protocol is a good protocol for converting data to objects, and converting objects to data. Satoshi Labs implemented this protocol for their devices. Here is an example of how objects can be converted to data arrays, and vice versa:
 
 This code takes an object of a known type, and converts it a data array before sending it to the device:
