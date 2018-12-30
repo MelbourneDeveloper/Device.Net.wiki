@@ -7,6 +7,10 @@ Please clone one of the repos in [Samples & Unit Tests](https://github.com/Melbo
 
 If you want to start fresh, the easiest way would be to create a .NET Core project on Windows with Visual Studio and add the NuGet packages you require. Please see the [NuGet page](https://github.com/MelbourneDeveloper/Device.Net/wiki/NuGet).
 
+Please see [Enumerating Connected Devices](https://github.com/MelbourneDeveloper/Device.Net/wiki/Enumerating-Connected-Devices)
+
+Please see [Writing To and Reading From a Device](https://github.com/MelbourneDeveloper/Device.Net/wiki/Writing-To-and-Reading-From-a-Device)
+
 ### Example Code:
 
 This is UWP code. The only difference for Windows is that you would call WindowsHidDeviceFactory.Register().
