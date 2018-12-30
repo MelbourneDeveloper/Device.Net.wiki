@@ -41,3 +41,9 @@ This is the interface:
         Task<byte[]> WriteAndReadAsync(byte[] writeBuffer);
     }
 ```
+
+The general pattern for usage is:
+
+* Find your device with one of the factory classes (Example: [WindowsDeviceFactoryBase](https://github.com/MelbourneDeveloper/Device.Net/blob/master/src/Device.Net/Windows/WindowsDeviceFactoryBase.cs))
+* Call InitializeAsync()
+* Exchange input and output with the device with the WriteAndReadAsync() method
