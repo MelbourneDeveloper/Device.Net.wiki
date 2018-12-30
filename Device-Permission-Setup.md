@@ -43,7 +43,7 @@ Here is an example Capabilities section of the Package.appxmanifest for Hid and 
 ```
 [Code Reference](https://github.com/MelbourneDeveloper/Device.Net/blob/b703a5eb5576c06ddb6ab9b9412615b75c792c66/src/Usb.Net.UWP.Sample/Package.appxmanifest#L46)
 
-Here is an Android example of the device_filter.xml file on Android (This is a resource file found at Resources/xml).
+Here is an Android example of the device_filter.xml file on Android (This is a resource file found at Resources/xml). Note these are the same devices as above written in decimal instead of hex.
 
 ```xml
 <?xml version="1.0" encoding="utf-8"?>
