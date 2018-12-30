@@ -93,5 +93,6 @@ The most common Linux/Windows cross platform library is called [LibUsb](https://
         #endregion
     }
 ```
-
 [Code Reference](https://github.com/MelbourneDeveloper/Trezor.Net/blob/e0ed0f41e9f4603ef7ccc076f7573cac50cce347/src/Trezor.Net.LibUsbUnitTest/LibUsbDevice.cs#L10)
+
+[HIDSharp](https://github.com/treehopper-electronics/HIDSharp) is another cross platform library that looks promising. It seems to have providers for MacOS and Linux. I haven't tested this, but I'd really like to hear from anyone who has tried it.
