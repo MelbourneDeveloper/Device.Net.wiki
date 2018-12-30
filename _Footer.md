@@ -1,0 +1,1 @@
+[Quick Start](https://github.com/MelbourneDeveloper/Device.Net/wiki/Quick-Start)
