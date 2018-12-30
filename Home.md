@@ -8,6 +8,8 @@ This library provides a common Task based Async interface across platforms and d
 
 Contents
 
+[Quick Start] (https://github.com/MelbourneDeveloper/Device.Net/wiki/Quick-Start)
+
 [Hid](https://github.com/MelbourneDeveloper/Device.Net/wiki/Human-Interface-Devices-(Hid))
 
 [USB](https://github.com/MelbourneDeveloper/Device.Net/wiki/Universal-Serial-Bus-Devices-(USB))
