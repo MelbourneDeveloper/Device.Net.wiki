@@ -2,7 +2,8 @@
 
 This is the interface:
 
-public interface IDevice : IDisposable
+```cs
+    public interface IDevice : IDisposable
     {
         /// <summary>
         /// Occurs after the device has successfully connected. Note: this can be called multiple times and will occurr every time  InitializeAsync is called successfull. 
@@ -39,3 +40,4 @@ public interface IDevice : IDisposable
         /// </summary>
         Task<byte[]> WriteAndReadAsync(byte[] writeBuffer);
     }
+```
