@@ -30,3 +30,18 @@ As you can see above, these are unique Ids that will allow you to construct IDev
     var windowsUsbDevice = new WindowsUsbDevice(devices.First().DeviceId);
     await windowsUsbDevice.InitializeAsync();
 ```
+
+Alternatively, you can allow the factory class to create your devices like this. This is generally the easier option.
+
+    //Define the types of devices to search for.
+    var deviceDefinitions = new List<DeviceDefinition>
+    {
+        new DeviceDefinition{ DeviceType= DeviceType.Usb, VendorId= 0x1209, ProductId=0x53C1, ReadBufferSize=64, WriteBufferSize=64, Label="Trezor One Firmware 1.7.x" }
+    };
+
+    //Get the first available device and connect to it
+    var devices = await DeviceManager.Current.GetDevices(deviceDefinitions);
+    using (var trezorDevice = devices.FirstOrDefault())
+    {
+        await trezorDevice.InitializeAsync();
+    }
