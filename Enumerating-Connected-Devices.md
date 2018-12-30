@@ -7,3 +7,5 @@ Here is an example for registering both factories on Windows:
     WindowsHidDeviceFactory.Register();
 ```
 
+[From](https://github.com/MelbourneDeveloper/Device.Net/blob/c91415192e516f4fd5e092dfdb76cc467169a300/src/Usb.Net.WindowsSample/Program.cs#L24)
+
