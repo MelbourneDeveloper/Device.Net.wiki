@@ -1,4 +1,4 @@
-Android and UWP both require that you specify which devices you will need to access in their manifest files. This is because Store apps are secure and won't let a given app access devices without the user's knowledge. On UWP, if you do not specify the setup correctly, you will be able to enumerate the device, but not connect to it. 
+Android and UWP apps both require that you specify which devices you will need to access in their manifest files. This is because Store apps are secure and won't let a given app access devices without the user's knowledge. On UWP, if you do not specify the setup correctly, you will be able to enumerate the device, but not connect to it. 
 
 Here is an example Capabilities section of the Package.appxmanifest for Hid and USB on UWP:
 
