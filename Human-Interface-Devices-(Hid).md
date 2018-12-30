@@ -1,4 +1,6 @@
-Human Interface Devices ( [Hid](https://en.wikipedia.org/wiki/Human_interface_device) ) are devices that connect to a computer or other device and transfer input or output to/from the device. Devices can be anything from USB mouses, to Bluetooth speakers. However, most id devices are USB connected devices. 
+# [Hid](https://en.wikipedia.org/wiki/Human_interface_device)
+
+Human Interface Devices are devices that connect to a computer or other device and transfer input or output to/from the device. Devices can be anything from USB mouses, to Bluetooth speakers. However, most id devices are USB connected devices. 
 
 From a programming perspective, it is important to understand that there is a great deal of overlap between USB, and Hid, but they are not exactly the same thing. Please see the section on USB. Hid started out as a subset of USB devices on Windows, but has now been expanded to include most connected devices. The key to understanding Hid vs. USB is that a manufacturer may provide a Hid interface, a USB interface, or both. You must query the device to find out which interfaces are implemented. 
 
