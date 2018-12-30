@@ -1,0 +1,1 @@
+Human Interface Devices ( [Hid](https://en.wikipedia.org/wiki/Human_interface_device) ) are devices that connect to a computer or other device and transfer input or output to/from the device. Devices can be anything from USB mouses, to Bluetooth speakers. However, most id devices are USB connected devices. 
