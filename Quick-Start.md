@@ -5,7 +5,7 @@ Please clone one of the repos in [Samples & Unit Tests](https://github.com/Melbo
 
 ## Clean Project
 
-If you want to start fresh, the easiest way would be to create a .NET Core project on Windows with Visual Studio and add the NuGet packages you require.
+If you want to start fresh, the easiest way would be to create a .NET Core project on Windows with Visual Studio and add the NuGet packages you require. Please see the [NuGet page](https://github.com/MelbourneDeveloper/Device.Net/wiki/NuGet).
 
 ### Example Code:
 
