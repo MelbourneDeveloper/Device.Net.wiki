@@ -1,13 +1,16 @@
 ## Modify a Sample
 
 The easiest way to get going to clone a repo that uses Usb.Net or Hid.Net and modify the code to suit your needs. 
-Please download one of the samples in 'Samples & Unit Tests', or add the NuGet packages you need to a fresh project. This is UWP code. The only difference for Windows is that you would call WindowsHidDeviceFactory.Register().
+Please clone one of the repos in [Samples & Unit Tests](https://github.com/MelbourneDeveloper/Device.Net/wiki/Samples-and-Unit-Tests).
 
 ## Clean Project
 
 If you want to start fresh, the easiest way would be to create a .NET Core project on Windows with Visual Studio and add the NuGet packages you require.
 
 ### Example Code:
+
+This is UWP code. The only difference for Windows is that you would call WindowsHidDeviceFactory.Register().
+
 ```cs
         private static async Task InitializeTrezor()
         {
