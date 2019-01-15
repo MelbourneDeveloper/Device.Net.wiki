@@ -6,7 +6,7 @@ Here are some other repos that also use Usb.Net or Hid.Net. These should help yo
 | ------------- |:-------------:|
 | [Trezor.Net](https://github.com/MelbourneDeveloper/Trezor.Net) | UWP, Android, Console - .NET Framework |
 | [Ledger.Net](https://github.com/MelbourneDeveloper/Ledger.Net) | UWP, Console - .NET Core |
-| [Ledger .NET API](https://github.com/LedgerHQ/ledger-dotnet-api) | Console - .NET Core) |
+| [Ledger .NET API](https://github.com/LedgerHQ/ledger-dotnet-api) | Console - .NET Core |
 | [KeepKey.Net](https://github.com/MelbourneDeveloper/KeepKey.Net) |  UWP, Android, .NET Framework |
 
 
