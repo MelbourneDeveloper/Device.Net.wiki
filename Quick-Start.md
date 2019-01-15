@@ -11,7 +11,7 @@ Please see
 
 [Device-Permission-Setup](https://github.com/MelbourneDeveloper/Device.Net/wiki/Device-Permission-Setup)
 
-[Enumerating Connected Devices](https://github.com/MelbourneDeveloper/Device.Net/wiki/Enumerating-Connected-Devices) or [Device Listener](https://github.com/MelbourneDeveloper/Device.Net/wiki/Device-Listener)
+[Device Listener](https://github.com/MelbourneDeveloper/Device.Net/wiki/Device-Listener) or [Enumerating Connected Devices](https://github.com/MelbourneDeveloper/Device.Net/wiki/Enumerating-Connected-Devices) 
 
 [Writing To and Reading From a Device](https://github.com/MelbourneDeveloper/Device.Net/wiki/Writing-To-and-Reading-From-a-Device)
 
