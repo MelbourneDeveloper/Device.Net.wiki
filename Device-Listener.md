@@ -1,5 +1,12 @@
 A device listener is a platform independent class that will handle connecting and disconnecting from devices that are connected to the computer. Firstly, you must specify the filter definitions for the devices you want to connect to, and then the device listener will handle the rest. This works exactly the same way across each platform, but in order to make this work, the platform specific device factories must be registered.
 
+Here is an example for registering both factories on Windows:
+
+```cs
+    WindowsUsbDeviceFactory.Register();
+    WindowsHidDeviceFactory.Register();
+```
+
 Here is a working example that listens for a device and notifies you when the device is connected or disconnected. All three sample application use this same code.
 
 ```cs
