@@ -7,6 +7,8 @@ Here is an example for registering both factories on Windows:
     WindowsHidDeviceFactory.Register();
 ```
 
+_Note: if you have not already been through the process you will need to [configure device permissions](https://github.com/MelbourneDeveloper/Device.Net/wiki/Device-Permission-Setup) on Android, or UWP._
+
 Here is a working example that listens for a device and notifies you when the device is connected or disconnected. All three sample application use this same code.
 
 ```cs
