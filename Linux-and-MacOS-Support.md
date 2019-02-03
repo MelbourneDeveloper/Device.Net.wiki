@@ -115,4 +115,54 @@ public class LibUsbDevice : IDevice
 ```
 [Code Reference](https://github.com/MelbourneDeveloper/Device.Net/blob/e195ee2c993608f81aba67fbe48db1f5d0954905/src/Device.Net.LibUsb/LibUsbDevice.cs#L10)
 
+Here is a simple Mac sample.
+
+```cs
+    public partial class ViewController : NSViewController
+    {
+        TrezorExample TrezorExample = new TrezorExample();
+
+        public ViewController(IntPtr handle) : base(handle)
+        {
+
+        }
+
+        public async override void ViewDidLoad()
+        {
+            base.ViewDidLoad();
+
+            LibUsbUsbDeviceFactory.Register();
+
+            await TrezorExample.InitializeTrezorAsync();
+            var buffer = await TrezorExample.WriteAndReadFromDeviceAsync();
+
+            var alert = new NSAlert
+            {
+                MessageText = $"Got it! {buffer[0]},{buffer[1]},{buffer[2]}.  Warning: Make sure you unplug and replug before trying again.",
+                AlertStyle = NSAlertStyle.Informational
+            };
+
+            alert.AddButton("OK");
+
+            var returnValue = alert.RunModal();
+        }
+
+        public override NSObject RepresentedObject
+        {
+            get
+            {
+                return base.RepresentedObject;
+            }
+            set
+            {
+                base.RepresentedObject = value;
+                // Update the view, if already loaded.
+            }
+        }
+    }
+```
+[Code Reference](https://github.com/MelbourneDeveloper/Device.Net/blob/e195ee2c993608f81aba67fbe48db1f5d0954905/src/Device.Net.MacOSLibUsbSample/ViewController.cs#L10)
+
+[Trezor Example Code Reference](https://github.com/MelbourneDeveloper/Device.Net/blob/e195ee2c993608f81aba67fbe48db1f5d0954905/src/Usb.Net.UWP.Sample/TrezorExample.cs#L9)
+
 [HIDSharp](https://github.com/treehopper-electronics/HIDSharp) is another cross platform library that looks promising. It seems to have providers for MacOS and Linux. I haven't tested this, but I'd really like to hear from anyone who has tried it.
