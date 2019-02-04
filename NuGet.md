@@ -2,7 +2,7 @@ For Hid Devices:
 
 **Install-Package Hid.Net**
 
-For Usb Devices on Andoird, Windows, or UWP:
+For Usb Devices on Android, Windows, or UWP:
 
 **Install-Package Usb.Net**
 
