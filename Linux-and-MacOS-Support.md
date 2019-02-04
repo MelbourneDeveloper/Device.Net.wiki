@@ -2,6 +2,8 @@
 
 The most common Linux/Windows cross platform library is called [LibUsb](https://github.com/libusb/libusb). There is a C# wrapper for it called [Device.Net.LibUsb](https://www.nuget.org/packages/Device.Net.LibUsb/) via [LibUsbDotNet](https://github.com/LibUsbDotNet/LibUsbDotNet). You can use this to bring Linux and MacOS support to your Device.Net based app. As long as you use the IDevice interface across platforms, code will be 100% compatible. Here is the wrapper class: 
 
+In the long term, I'm still looking to build a Linux, and MacOS library from the ground up without the LibUsb dependency, so please get it contact if you'd like to contribute. But, For now, Device.Net.LibUsb will get you over the hump.
+
 ```cs
 public class LibUsbDevice : IDevice
     {
