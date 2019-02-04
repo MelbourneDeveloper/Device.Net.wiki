@@ -3,6 +3,8 @@
 The easiest way to get going to clone a repo that uses Usb.Net or Hid.Net and modify the code to suit your needs. 
 Please clone one of the repos in [Samples & Unit Tests](https://github.com/MelbourneDeveloper/Device.Net/wiki/Samples-and-Unit-Tests).
 
+If you have trouble getting a sample to compile, please see [Build Issues](https://github.com/MelbourneDeveloper/Device.Net/wiki/Build-Issues)
+
 ## Clean Project
 
 If you want to start fresh, the easiest way would be to create a .NET Core project on Windows with Visual Studio and add the NuGet packages you require. Please see the [NuGet page](https://github.com/MelbourneDeveloper/Device.Net/wiki/NuGet).
