@@ -4,6 +4,7 @@ This is what I recommend trying first:
 
 - Update Visual Studio 2017 to the latest version
 - Ensure that all of the Xamarin components for Visual Studio are installed.
+- Release will not build unless you turn off signing on each project that has signing.
 1. Pull latest on master (outside of Visual Studio - Leave it closed until the last step)
 2. [Clear NuGet cache](https://stackoverflow.com/a/34935038/1878141)
 3. Make sure you have no uncommitted changes.
