@@ -5,7 +5,7 @@ The most common Linux/Windows cross platform library is called [LibUsb](https://
 In the long term, I'm still looking to build a Linux, and MacOS library from the ground up without the LibUsb dependency, so please get it contact if you'd like to contribute. But, For now, Device.Net.LibUsb will get you over the hump.
 
 ```cs
-public class LibUsbDevice : IDevice
+    public class LibUsbDevice : IDevice
     {
         #region Fields
         private UsbEndpointReader _UsbEndpointReader;
@@ -16,12 +16,12 @@ public class LibUsbDevice : IDevice
 
         #region Public Properties
         public UsbDevice UsbDevice { get; }
-        public int VendorId => UsbDevice.UsbRegistryInfo.Vid;
-        public int ProductId => UsbDevice.UsbRegistryInfo.Pid;
+        public int VendorId => GetVendorId(UsbDevice);
+        public int ProductId => GetProductId(UsbDevice);
         public int Timeout { get; }
-        public bool IsInitialized => true;
+        public bool IsInitialized { get; private set; }
         public ConnectedDeviceDefinitionBase ConnectedDeviceDefinition => throw new NotImplementedException();
-        public string DeviceId => throw new NotImplementedException();
+        public string DeviceId => UsbDevice.DevicePath;
         #endregion
 
         #region Events
@@ -58,6 +58,10 @@ public class LibUsbDevice : IDevice
                 {
                     monoUsbDevice.ClaimInterface(0);
                 }
+                else if (UsbDevice is WinUsbDevice winUsbDevice)
+                {
+                    //Doesn't seem necessary in this case...
+                }
                 else
                 {
                     ((IUsbDevice)UsbDevice).ClaimInterface(0);
@@ -66,6 +70,8 @@ public class LibUsbDevice : IDevice
                 _UsbEndpointWriter = UsbDevice.OpenEndpointWriter(WriteEndpointID.Ep01);
                 _UsbEndpointReader = UsbDevice.OpenEndpointReader(ReadEndpointID.Ep01);
                 ReadPacketSize = _UsbEndpointReader.EndpointInfo.Descriptor.MaxPacketSize;
+
+                IsInitialized = true;
             });
         }
 
@@ -113,9 +119,153 @@ public class LibUsbDevice : IDevice
             return await ReadAsync();
         }
         #endregion
+
+        #region Public Static Methods
+        public static int GetVendorId(UsbDevice usbDevice)
+        {
+            if (usbDevice is MonoUsbDevice monoUsbDevice)
+            {
+                return monoUsbDevice.Profile.DeviceDescriptor.VendorID;
+            }
+            else
+            {
+                return usbDevice.UsbRegistryInfo.Vid;
+            }
+        }
+
+        public static int GetProductId(UsbDevice usbDevice)
+        {
+            if (usbDevice is MonoUsbDevice monoUsbDevice)
+            {
+                return monoUsbDevice.Profile.DeviceDescriptor.ProductID;
+            }
+            else
+            {
+                return usbDevice.UsbRegistryInfo.Pid;
+            }
+        }
+        #endregion
     }
 ```
 [Code Reference](https://github.com/MelbourneDeveloper/Device.Net/blob/e195ee2c993608f81aba67fbe48db1f5d0954905/src/Device.Net.LibUsb/LibUsbDevice.cs#L10)
+
+Here is a cross platform Terminal/Console sample (Linux, MacOS, Windows):
+
+```cs
+    internal class Program
+    {
+        #region Fields
+        private static TrezorExample _DeviceConnectionExample = new TrezorExample();
+        #endregion
+
+        #region Main
+        private static void Main(string[] args)
+        {
+            //Register the factory for creating Usb devices. This only needs to be done once.
+#if (LIBUSB)
+            LibUsbUsbDeviceFactory.Register();
+#else
+            WindowsUsbDeviceFactory.Register();
+            WindowsHidDeviceFactory.Register();
+#endif
+
+            _DeviceConnectionExample.TrezorInitialized += _DeviceConnectionExample_TrezorInitialized;
+            _DeviceConnectionExample.TrezorDisconnected += _DeviceConnectionExample_TrezorDisconnected;
+
+            Go(Menu());
+
+            new ManualResetEvent(false).WaitOne();
+        }
+
+        private static async Task Go(int menuOption)
+        {
+            switch (menuOption)
+            {
+                case 1:
+                    try
+                    {
+                        await _DeviceConnectionExample.InitializeTrezorAsync();
+                        await DisplayDataAsync();
+                        _DeviceConnectionExample.Dispose();
+                    }
+                    catch (Exception ex)
+                    {
+                        Console.Clear();
+                        Console.WriteLine(ex.ToString());
+                    }
+                    Console.ReadKey();
+                    break;
+                case 2:
+                    Console.Clear();
+                    DisplayWaitMessage();
+                    _DeviceConnectionExample.StartListening();
+                    break;
+            }
+        }
+        #endregion
+
+        #region Event Handlers
+        private static void _DeviceConnectionExample_TrezorDisconnected(object sender, EventArgs e)
+        {
+            Console.Clear();
+            Console.WriteLine("Disconnnected.");
+            DisplayWaitMessage();
+        }
+
+        private static async void _DeviceConnectionExample_TrezorInitialized(object sender, EventArgs e)
+        {
+            try
+            {
+                Console.Clear();
+                await DisplayDataAsync();
+            }
+            catch (Exception ex)
+            {
+                Console.Clear();
+                Console.WriteLine(ex.ToString());
+            }
+        }
+        #endregion
+
+        #region Private Methods
+        private static int Menu()
+        {
+            while (true)
+            {
+                Console.Clear();
+                Console.WriteLine("Console sample. This sample demonstrates either writing to the first found connected device, or listening for a device and then writing to it. If you listen for the device, you will be able to connect and disconnect multiple times. This represents how users may actually use the device.");
+                Console.WriteLine();
+                Console.WriteLine("1. Write To Connected Device");
+                Console.WriteLine("2. Listen For Device");
+                var consoleKey = Console.ReadKey();
+                if (consoleKey.KeyChar == '1') return 1;
+                if (consoleKey.KeyChar == '2') return 2;
+            }
+        }
+
+        private static async Task DisplayDataAsync()
+        {
+            var bytes = await _DeviceConnectionExample.WriteAndReadFromDeviceAsync();
+            Console.Clear();
+            Console.WriteLine("Device connected. Output:");
+            DisplayData(bytes);
+        }
+
+        private static void DisplayData(byte[] readBuffer)
+        {
+            Console.WriteLine(string.Join(' ', readBuffer));
+            Console.ReadKey();
+        }
+
+        private static void DisplayWaitMessage()
+        {
+            Console.WriteLine("Waiting for device to be plugged in...");
+        }
+        #endregion
+    }
+```
+
+[Trezor Example Code Reference](https://github.com/MelbourneDeveloper/Device.Net/blob/e195ee2c993608f81aba67fbe48db1f5d0954905/src/Usb.Net.UWP.Sample/TrezorExample.cs#L9)
 
 Here is a simple Mac sample.
 
@@ -164,7 +314,5 @@ Here is a simple Mac sample.
     }
 ```
 [Code Reference](https://github.com/MelbourneDeveloper/Device.Net/blob/e195ee2c993608f81aba67fbe48db1f5d0954905/src/Device.Net.MacOSLibUsbSample/ViewController.cs#L10)
-
-[Trezor Example Code Reference](https://github.com/MelbourneDeveloper/Device.Net/blob/e195ee2c993608f81aba67fbe48db1f5d0954905/src/Usb.Net.UWP.Sample/TrezorExample.cs#L9)
 
 [HIDSharp](https://github.com/treehopper-electronics/HIDSharp) is another cross platform library that looks promising. It seems to have providers for MacOS and Linux. I haven't tested this, but I'd really like to hear from anyone who has tried it.
