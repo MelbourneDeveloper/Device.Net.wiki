@@ -13,3 +13,4 @@ This is what I recommend trying first:
 6. Repeat from step 1 with [develop branch](https://github.com/MelbourneDeveloper/Device.Net/tree/develop). _Note: from time to time, the develop branch will be slightly out from the master branch. It's worth trying both._
 
 - If you do still get an error, please document it up with as much detail, and put a question on [Stack Overflow](https://stackoverflow.com/). Tag it with "usb, hid", mention "Device.Net" and any tags for your OS etc.
+- If you do put a question on Stack Overflow, please reference it in an issue on this repo.
