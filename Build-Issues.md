@@ -1,4 +1,4 @@
-If you have any problems getting the apps to build or run, here are some general tips.
+If you have any problems getting the samples to build or run, here are some general tips.
 
 This is what I recommend trying first:
 
