@@ -1,7 +1,7 @@
 ## Modify a Sample
 
 The easiest way to get going to clone a repo that uses Usb.Net or Hid.Net and modify the code to suit your needs. 
-Please clone one of the repos in [Samples & Unit Tests](https://github.com/MelbourneDeveloper/Device.Net/wiki/Samples-and-Unit-Tests).
+Please clone this repo, or one of the repos in [Samples & Unit Tests](https://github.com/MelbourneDeveloper/Device.Net/wiki/Samples-and-Unit-Tests).
 
 If you have trouble getting a sample to compile, please see [Build Issues](https://github.com/MelbourneDeveloper/Device.Net/wiki/Build-Issues)
 
