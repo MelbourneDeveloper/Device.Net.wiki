@@ -5,4 +5,4 @@ If you have had trouble with Hid transfer, this might be why. Your device may be
 This [bug report](https://github.com/MelbourneDeveloper/Device.Net/issues/44) seems to be related to the issue. I am calling on anyone who can help to write your findings there. Or, if you have this problem, please let me know.
 
 Here is an article on Hid that might help to clear things up.
-https://docs.microsoft.com/en-us/windows-hardware/drivers/hid/introduction-to-hid-concepts
+https://docs.microsoft.com/en-us/windows-hardware/drivers/hid/sending-hid-reports-by-user-mode-applications
