@@ -1,0 +1,8 @@
+Hid users may have noticed that [WindowsHidDevice](https://github.com/MelbourneDeveloper/Device.Net/blob/master/src/Hid.Net/Windows/WindowsHIDDevice.cs), and [UWPHidDevice](https://github.com/MelbourneDeveloper/Device.Net/blob/master/src/Hid.Net.UWP/UWPHidDevice.cs) have a property called DataHasExtraByte. This is set to true by default. This is because many devices accept and send buffers of size 65 instead of 64. In two of the three devices I've been working with recently, a 0 is required in the first index of the buffer. The rest of the array (64 bytes) is for normal transfer.
+
+If you have had trouble with Hid transfer, this might be why. Your device may be expecting 64 bytes, but you may be giving it 65 without knowing. This is more or less a bug, and I'm working on fixing this in a way that won't break existing code. Ultimately, I'd like to remove DataHasExtraByte, but I don't want to remove it at the expense of forcing the user to guess when to use 64, and when to use 65.
+
+This [bug report](https://github.com/MelbourneDeveloper/Device.Net/issues/44) seems to be related to the issue. I am calling on anyone who can help to write your findings there. Or, if you have this problem, please let me know.
+
+Here is an article on Hid that might help to clear things up.
+https://docs.microsoft.com/en-us/windows-hardware/drivers/hid/introduction-to-hid-concepts
