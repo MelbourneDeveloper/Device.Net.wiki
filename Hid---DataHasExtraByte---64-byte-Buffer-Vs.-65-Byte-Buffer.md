@@ -7,15 +7,11 @@ This [bug report](https://github.com/MelbourneDeveloper/Device.Net/issues/44) se
 Here is an article on Hid that might help to clear things up.
 https://docs.microsoft.com/en-us/windows-hardware/drivers/hid/sending-hid-reports-by-user-mode-applications
 
-> From the article:
+From the article:
 > Before it calls the HidD_SetOutputReport routine, the caller must do the following:
-
 >     If the top-level collection includes report IDs, the caller must set the first byte of the ReportBuffer parameter to a nonzero report ID.
-
 >     If the top-level collection does not include report IDs, the caller must set the first byte of the ReportBuffer parameter to zero.
-
 >     The output report is referenced by the ReportBuffer parameter. Depending on the report ID, the caller prepares the report by calling one of the following functions:
-
 >         HidP_SetData
 >         HidP_SetScaledUsageValue
 >         HidP_SetUsages
