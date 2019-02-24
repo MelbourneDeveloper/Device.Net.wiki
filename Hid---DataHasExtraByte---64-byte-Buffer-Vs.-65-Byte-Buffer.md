@@ -2,10 +2,7 @@ Hid users may have noticed that [WindowsHidDevice](https://github.com/MelbourneD
 
 If you have had trouble with Hid transfer, this might be why. Your device may be expecting 64 bytes, but you may be giving it 65 without knowing. This is more or less a bug, and I'm working on fixing this in a way that won't break existing code. Ultimately, I'd like to remove DataHasExtraByte, but I don't want to remove it at the expense of forcing the user to guess when to use 64, and when to use 65.
 
-This [bug report](https://github.com/MelbourneDeveloper/Device.Net/issues/44) seems to be related to the issue. I am calling on anyone who can help to write your findings there. Or, if you have this problem, please let me know.
-
-Here is an article on Hid that might help to clear things up.
-https://docs.microsoft.com/en-us/windows-hardware/drivers/hid/sending-hid-reports-by-user-mode-applications
+This [bug report](https://github.com/MelbourneDeveloper/Device.Net/issues/44) seems to be related to the issue. I am calling on anyone who has this problem to please let me know.Here is an article on Hid that might help to clear things up. https://docs.microsoft.com/en-us/windows-hardware/drivers/hid/sending-hid-reports-by-user-mode-applications
 
 From the article:
 > Before it calls the HidD_SetOutputReport routine, the caller must do the following:
@@ -17,3 +14,7 @@ From the article:
 >         HidP_SetUsages
 >         HidP_SetUsageValue
 >         HidP_SetUsageValueArray
+
+I have put changed code in 2.6.0-beta of Hid.Net that will allow you to specify the ReportId with the WriteReportAsync method. And the ReadReportAsync method now returns a ReportId. The problem with these methods is that they go outside the standard IDevice interface. They now use the IHidDevice interface. 
+
+The DataHasExtraByte property has been removed from WindowsHidDevice. It will now be auto detected based on the read and write buffer sized detected on initialization. However, on UWP, it doesn't seem possible to detect this so the property remains. Dealing with this is an evolving situation and I am looking for a best practice approach to dealing with this.
