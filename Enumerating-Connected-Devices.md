@@ -28,7 +28,7 @@ Console.WriteLine();
 
 > \\?\hid#vid_1209&pid_53c1&mi_01#7&317d5c08&0&0000#{4d1e55b2-f16f-11cf-88cb-001111000030}
 
-As you can see above, these are unique Ids that will allow you to construct IDevice objects that can communicate with the Hid or USB device. In this case, the device with a Vid of 0x1209 and Pid of 0x53C1 has noth a USB and a Hid interface. You can construct a device and initialize simply like this:
+As you can see above, these are unique Ids that will allow you to construct IDevice objects that can communicate with the Hid or USB device. In this case, the device with a Vid of 0x1209 and Pid of 0x53C1 has both a USB and a Hid interface. You can construct a device and initialize simply like this:
 
 ```cs
     var windowsUsbDevice = new WindowsUsbDevice(devices.First().DeviceId);
