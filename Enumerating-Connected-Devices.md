@@ -14,11 +14,13 @@ Here is an example for registering both factories on Windows:
 Then, you can use the Device manager to get a list of connected devices.
 
 ```cs
-    var devices = await DeviceManager.Current.GetConnectedDeviceDefinitionsAsync(new FilterDeviceDefinition { VendorId = 0x1209, ProductId = 0x53C1 });
-    foreach (var device in devices)
-    {
-        Debug.WriteLine(device.DeviceId);
-    }
+var devices = await DeviceManager.Current.GetConnectedDeviceDefinitionsAsync(null);
+Console.WriteLine("Currently connected devices: ");
+foreach (var device in devices)
+{
+    Console.WriteLine(device.DeviceId);
+}
+Console.WriteLine();
 ```
 
 **Output:**
