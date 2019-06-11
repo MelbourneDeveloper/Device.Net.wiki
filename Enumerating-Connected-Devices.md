@@ -5,8 +5,8 @@ _Note: if you have not already been through the process you will need to [config
 Here is an example for registering both factories on Windows:
 
 ```cs
-    WindowsUsbDeviceFactory.Register();
-    WindowsHidDeviceFactory.Register();
+WindowsUsbDeviceFactory.Register(Logger);
+WindowsHidDeviceFactory.Register(Logger);
 ```
 
 [Code Reference](https://github.com/MelbourneDeveloper/Device.Net/blob/3a7324746e01a0e252d2a4d1b630ed4b623f3903/src/Usb.Net.WindowsSample/Program.cs#L105)
@@ -31,11 +31,23 @@ Console.WriteLine();
 As you can see above, these are unique Ids that will allow you to construct IDevice objects that can communicate with the Hid or USB device. In this case, the device with a Vid of 0x1209 and Pid of 0x53C1 has both a USB and a Hid interface. You can construct a device and initialize simply like this:
 
 ```cs
-    var windowsUsbDevice = new WindowsUsbDevice(devices.First().DeviceId);
-    await windowsUsbDevice.InitializeAsync();
+var windowsUsbDevice = new WindowsUsbDevice(devices.First().DeviceId);
+await windowsUsbDevice.InitializeAsync();
 ```
 
-Alternatively, you can allow the factory class to create your devices like this. This is generally the easier option.
+**Error Logging**
+
+If devices fail for some reason, the library will try to log the result. However, for logging to be enabled, an ILogger object must be passed with the factory registration like so:
+
+[Code Reference](https://github.com/MelbourneDeveloper/Device.Net/blob/3a7324746e01a0e252d2a4d1b630ed4b623f3903/src/Usb.Net.WindowsSample/Program.cs#L30)
+```cs
+WindowsUsbDeviceFactory.Register(Logger);
+```
+The Windows sample uses the default DebugLogger which will simply log results to the debug output window. This will provide useful information about why a device may not connect even though the Device Id appears in the list of Device Ids.
+
+**Using DeviceManager**
+
+Alternatively, you can allow the DeviceManager to create your devices like this. This is generally the easier option.
 
 ```cs
     //Define the types of devices to search for.
