@@ -9,6 +9,8 @@ WindowsUsbDeviceFactory.Register(Logger);
 WindowsHidDeviceFactory.Register(Logger);
 ```
 
+_Note: it is a good idea to specify a logger during the factory registration. This means that the factories will log errors and so on when attempting to connect to enumerate or connect to devices. The [DebugLogger](https://github.com/MelbourneDeveloper/Device.Net/blob/master/src/Device.Net/DebugLogger.cs) is a simple example. This will log information to the debug window. More sophisticated logging can be implemented by implementing ILogger._
+
 [Code Reference](https://github.com/MelbourneDeveloper/Device.Net/blob/3a7324746e01a0e252d2a4d1b630ed4b623f3903/src/Usb.Net.WindowsSample/Program.cs#L105)
 
 Then, you can use the Device manager to get a list of connected devices.
