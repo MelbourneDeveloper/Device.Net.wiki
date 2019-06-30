@@ -52,18 +52,18 @@ The Windows sample uses the default DebugLogger which will simply log results to
 Alternatively, you can allow the DeviceManager to create your devices like this. This is generally the easier option.
 
 ```cs
-    //Define the types of devices to search for.
-    var deviceDefinitions = new List<FilterDeviceDefinition>
-    {
-        new FilterDeviceDefinition{ DeviceType= DeviceType.Usb, VendorId= 0x1209, ProductId=0x53C1, Label="Trezor One Firmware 1.7.x" }
-    };
+//Define the types of devices to search for.
+var deviceDefinitions = new List<FilterDeviceDefinition>
+{
+    new FilterDeviceDefinition{ DeviceType= DeviceType.Usb, VendorId= 0x1209, ProductId=0x53C1, Label="Trezor One Firmware 1.7.x" }
+};
 
-    //Get the first available device and connect to it
-    var devices = await DeviceManager.Current.GetDevices(deviceDefinitions);
-    using (var trezorDevice = devices.FirstOrDefault())
-    {
-        await trezorDevice.InitializeAsync();
-    }
+//Get the first available device and connect to it
+var devices = await DeviceManager.Current.GetDevicesAsync(_DeviceDefinitions);
+using (var trezorDevice = devices.FirstOrDefault())
+{
+    await trezorDevice.InitializeAsync();
+}
 ```
 
 [Code Reference](https://github.com/MelbourneDeveloper/Device.Net/blob/c91415192e516f4fd5e092dfdb76cc467169a300/src/Usb.Net.WindowsSample/Program.cs#L38)
