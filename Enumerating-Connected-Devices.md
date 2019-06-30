@@ -66,4 +66,4 @@ using (var trezorDevice = devices.FirstOrDefault())
 }
 ```
 
-[Code Reference](https://github.com/MelbourneDeveloper/Device.Net/blob/c91415192e516f4fd5e092dfdb76cc467169a300/src/Usb.Net.WindowsSample/Program.cs#L38)
+[Code Reference](https://github.com/MelbourneDeveloper/Device.Net/blob/a63ed3781b16f18dbefed13c6f0c9215377cceaa/src/Usb.Net.UWP.Sample/TrezorExample.cs#L70)
