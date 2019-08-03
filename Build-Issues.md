@@ -9,6 +9,9 @@ This is what I recommend trying first:
 2. [Clear NuGet cache](https://stackoverflow.com/a/34935038/1878141)
 3. Make sure you have no uncommitted changes.
 4. Do a [Git clean](https://git-scm.com/docs/git-clean) on the repo. Make sure you remove all untracked files.
+
+> git clean -x -f -d
+
 5. Open Visual Studio and Restore NuGet packages. [Make sure that all packages are restored before trying to build](https://docs.microsoft.com/en-us/nuget/consume-packages/package-restore-troubleshooting).
 6. Try building in _Debug_ again
 7. Repeat from step 1 with [develop branch](https://github.com/MelbourneDeveloper/Device.Net/tree/develop). _Note: from time to time, the develop branch will be slightly out from the master branch. It's worth trying both._
