@@ -5,8 +5,8 @@ _Note: if you have not already been through the process you will need to [config
 Here is an example for registering both factories on Windows:
 
 ```cs
-WindowsUsbDeviceFactory.Register(Logger);
-WindowsHidDeviceFactory.Register(Logger);
+WindowsUsbDeviceFactory.Register(Logger, Tracer);
+WindowsHidDeviceFactory.Register(Logger, Tracer);
 ```
 
 _Note: it is a good idea to specify a logger during the factory registration. This means that the factories will log errors and so on when attempting to connect to enumerate or connect to devices. The [DebugLogger](https://github.com/MelbourneDeveloper/Device.Net/blob/master/src/Device.Net/DebugLogger.cs) is a simple example. This will log information to the debug window. More sophisticated logging can be implemented by implementing ILogger._
