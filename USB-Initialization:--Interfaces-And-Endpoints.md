@@ -77,3 +77,18 @@ namespace Usb.Net.WindowsSample
     }
 }
 ```
+
+Output:
+
+> Interface Number: 0
+> Endpoint PipeId: 129 Is Interrupt: True IsRead: True IsWrite: False
+> Endpoint PipeId: 1 Is Interrupt: True IsRead: False IsWrite: True
+> Result: 63 35 35 0 17 0 0 0 131 10 9 116 114 101 122 111 114 46 105 111 16 1 24 8 32 0 50 24 51 66 69 65 55 66 50 55 50 55 66 49 55 57 50 52 67 56 67 70 68 56 53 48 56 1 64 0 82 5 66 108 97 99 107 96
+
+_Note: the above output is a little odd. The endpoints for this device are Interrupt endpoints, and there are no bulk endpoints. See below._
+
+## Bulk Vs. Interrupt Endpoints
+
+Bulk endpoints are generally used for normal data transfers - especially when there is large amounts of data to be transferred. Interrupt endpoints are supposed to be used for small transfers and are not supposed to be triggered by a write. However, some devices use the interrupt endpoint for read/write transfer. 
+
+[Here](https://www.beyondlogic.org/usbnutshell/usb4.shtml) is a more technical explanation of USB data transfer types.
