@@ -43,7 +43,7 @@ If devices fail for some reason, the library will try to log the result. However
 
 [Code Reference](https://github.com/MelbourneDeveloper/Device.Net/blob/3a7324746e01a0e252d2a4d1b630ed4b623f3903/src/Usb.Net.WindowsSample/Program.cs#L30)
 ```cs
-WindowsUsbDeviceFactory.Register(Logger);
+WindowsUsbDeviceFactory.Register(Logger, Tracer);
 ```
 The Windows sample uses the default DebugLogger which will simply log results to the debug output window. This will provide useful information about why a device may not connect even though the Device Id appears in the list of Device Ids.
 
