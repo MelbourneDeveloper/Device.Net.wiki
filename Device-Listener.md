@@ -3,8 +3,8 @@ A device listener is a platform independent class that will handle connecting an
 Here is an example for registering both factories on Windows:
 
 ```cs
-WindowsUsbDeviceFactory.Register(Logger);
-WindowsHidDeviceFactory.Register(Logger);
+WindowsUsbDeviceFactory.Register(Logger, Tracer);
+WindowsHidDeviceFactory.Register(Logger, Tracer);
 ```
 
 _Note: if you have not already been through the process you will need to [configure device permissions](https://github.com/MelbourneDeveloper/Device.Net/wiki/Device-Permission-Setup) on Android, or UWP._
