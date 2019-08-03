@@ -10,7 +10,9 @@ If logging to the Debug output window is inadequate, please implement the ILogge
 Tracing is a very important feature because it will allow you to see what data is being written to the device, and what is being read from the device. You will be able to use this information to compare with other USB sniffing tools so that you can ensure that you are sending the same data to the device that other software is sending. You can use this to validate that the data transfer is correct.
 
 ## I Can't See My Device
-Run the Windows sample. You should see your device's path appear at the top of the console. If it does not, check the logs, and turn on break on all exceptions (see below).
+Run the Windows sample. You should see your device's path appear at the top of the console. If it does not, check the logs, and turn on break on all exceptions (see below). The log should tell you what went wrong when the library attempted to detect the device.
 
-Before Reporting an Issue
+![Image](https://github.com/MelbourneDeveloper/Device.Net/blob/master/Images/WindowsSample.png)
+
+## Before Reporting an Issue
 If anything goes wrong in the framework, an Exception should be thrown. In order to catch Exceptions and obtain a stack trace, you should turn on break on all exceptions in Visual Studio to catch the exact location where the problem is occurring. Please see [this article](https://christianfindlay.com/2019/07/14/visual-studio-break-on-all-exceptions/) . Please take screenshots of where the Exception issue occurring and include those in any GitHub reports.
