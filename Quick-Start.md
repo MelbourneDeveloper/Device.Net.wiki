@@ -17,6 +17,8 @@ Please see
 
 [Writing To and Reading From a Device](https://github.com/MelbourneDeveloper/Device.Net/wiki/Writing-To-and-Reading-From-a-Device)
 
+For USB, please see [USB-Initialization: Interfaces And Endpoints](https://github.com/MelbourneDeveloper/Device.Net/wiki/USB-Initialization:--Interfaces-And-Endpoints)
+
 ### Example Code:
 
 This is UWP code. The only difference for Windows is that you would call WindowsHidDeviceFactory.Register().
