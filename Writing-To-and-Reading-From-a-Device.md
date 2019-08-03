@@ -9,14 +9,14 @@ To write data, call the [WriteAndReadAsync](https://github.com/MelbourneDevelope
 Here is a very basic example:
 
 ```cs
-    //Create a buffer with 3 bytes (initialize)
-    var buffer = new byte[64];
-    buffer[0] = 0x3f;
-    buffer[1] = 0x23;
-    buffer[2] = 0x23;
+//Create a buffer with 3 bytes (initialize)
+var buffer = new byte[64];
+buffer[0] = 0x3f;
+buffer[1] = 0x23;
+buffer[2] = 0x23;
 
-    //Write the data to the device and get the response
-    var readBuffer = await trezorDevice.WriteAndReadAsync(buffer);
+//Write the data to the device and get the response
+var readBuffer = await trezorDevice.WriteAndReadAsync(buffer);
 ```
 
 Seeing that data is all written in binary, you will probably be required to serialize or deserialize the data in some way. Google's [Protocol Buffers](https://developers.google.com/protocol-buffers/) protocol is a good protocol for converting data to objects, and converting objects to data. Satoshi Labs implemented this protocol for their devices. Here is an example of how objects can be converted to data arrays, and vice versa:
@@ -24,58 +24,58 @@ Seeing that data is all written in binary, you will probably be required to seri
 This code takes an object of a known type, and converts it a data array before sending it to the device:
 
 ```cs
-        private async Task WriteAsync(object msg)
+private async Task WriteAsync(object msg)
+{
+    Logger.Log($"Write: {msg}", null, LogSection);
+
+    var byteArray = Serialize(msg);
+
+    //This confirms that the message data is correct
+    // var testMessage = Deserialize(msg.GetType(), byteArray);
+
+    var msgSize = byteArray.Length;
+    var msgName = msg.GetType().Name;
+
+    var messageTypeString = "MessageType" + msgName;
+
+    var messageType = GetEnumValue(messageTypeString);
+
+    var msgId = (int)messageType;
+    var data = new ByteBuffer(msgSize + 1024); // 32768);
+    data.Put((byte)'#');
+    data.Put((byte)'#');
+    data.Put((byte)((msgId >> 8) & 0xFF));
+    data.Put((byte)(msgId & 0xFF));
+    data.Put((byte)((msgSize >> 24) & 0xFF));
+    data.Put((byte)((msgSize >> 16) & 0xFF));
+    data.Put((byte)((msgSize >> 8) & 0xFF));
+    data.Put((byte)(msgSize & 0xFF));
+    data.Put(byteArray);
+
+    while (data.Position % 63 > 0)
+    {
+        data.Put(0);
+    }
+
+    var chunks = data.Position / 63;
+
+    var wholeArray = data.ToArray();
+
+    for (var i = 0; i < chunks; i++)
+    {
+        var range = new byte[64];
+        range[0] = (byte)'?';
+
+        for (var x = 0; x < 63; x++)
         {
-            Logger.Log($"Write: {msg}", null, LogSection);
-
-            var byteArray = Serialize(msg);
-
-            //This confirms that the message data is correct
-            // var testMessage = Deserialize(msg.GetType(), byteArray);
-
-            var msgSize = byteArray.Length;
-            var msgName = msg.GetType().Name;
-
-            var messageTypeString = "MessageType" + msgName;
-
-            var messageType = GetEnumValue(messageTypeString);
-
-            var msgId = (int)messageType;
-            var data = new ByteBuffer(msgSize + 1024); // 32768);
-            data.Put((byte)'#');
-            data.Put((byte)'#');
-            data.Put((byte)((msgId >> 8) & 0xFF));
-            data.Put((byte)(msgId & 0xFF));
-            data.Put((byte)((msgSize >> 24) & 0xFF));
-            data.Put((byte)((msgSize >> 16) & 0xFF));
-            data.Put((byte)((msgSize >> 8) & 0xFF));
-            data.Put((byte)(msgSize & 0xFF));
-            data.Put(byteArray);
-
-            while (data.Position % 63 > 0)
-            {
-                data.Put(0);
-            }
-
-            var chunks = data.Position / 63;
-
-            var wholeArray = data.ToArray();
-
-            for (var i = 0; i < chunks; i++)
-            {
-                var range = new byte[64];
-                range[0] = (byte)'?';
-
-                for (var x = 0; x < 63; x++)
-                {
-                    range[x + 1] = wholeArray[(i * 63) + x];
-                }
-
-                await Device.WriteAsync(range);
-            }
-
-            _LastWrittenMessage = msg;
+            range[x + 1] = wholeArray[(i * 63) + x];
         }
+
+        await Device.WriteAsync(range);
+    }
+
+    _LastWrittenMessage = msg;
+}
 ```
 [Code Reference](https://github.com/MelbourneDeveloper/Trezor.Net/blob/1bda7c43a80178419e1f503396977611a31792b6/src/Trezor.Net/Manager/TrezorManagerBase.cs#L172)
 
