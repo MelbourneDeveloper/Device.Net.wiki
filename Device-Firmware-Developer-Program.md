@@ -2,8 +2,11 @@ I'm keen to help you integrate your USB, HID, and other devices with computers, 
 
 Device.Net has been tested with several USB and HID devices, so most of the functionality you will need already exists. However, if you have issues with getting something to work, there are some steps you need to take. Firstly, I ask that you clone the repo and modify one of the samples or unit tests to meet your needs. If that step fails, please follow on.
 
+## Specify The Operation
+You need to specify the _**operation**_ that you are trying to achieve. For example, the operation might be to turn on a light connected to the device. It could turn the volume up or down, upgrade the firmware, or calculate the decimal places of pi. You need to specify what you are trying to achieve by connecting to the device.
+
 ## Define Your Message Contract
-Choose the _**operation**_ you need to perform on the device and define the contract for it. A Message Contract contains a request to the device and a response from the device. The message contract performs the operation on your device. Device.Net sends the request from the host to the device and receives the expected response. Both the request and response are arrays of bytes (`byte[]`). This is the fundamental requirement to move forward. On your side, the device will receive some data, process it, and then send it back as the response to Device.Net. The contract specifies that given request _x_, the device will respond with response _y_.
+A Message Contract contains a request to the device and a response from the device. The contract reflects the operation you need to perform. Device.Net sends the request from the host to the device and receives the expected response. This should perform the operation on the device. Both the request and response are arrays of bytes (`byte[]`). This is the fundamental requirement to move forward. On your side, the device will receive some data, process it, and then send it back as the response to Device.Net. The contract specifies that given request _x_, the device will respond with response _y_.
 
 The response part must be a valid, thoroughly tested response from the device on your side. You must know that the device responds with the expected result when it receives the given request.
 
