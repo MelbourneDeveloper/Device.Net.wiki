@@ -6,9 +6,11 @@ Device.Net has been tested with several USB and HID devices, so most of the func
 You need to specify the _**operation**_ that you are trying to achieve. For example, the operation might be to turn on a light connected to the device. It could turn the volume up or down, upgrade the firmware, or calculate the decimal places of pi. You need to specify what you are trying to achieve by connecting to the device.
 
 ## Define Your Message Contract
-A Message Contract contains a request to the device and a response from the device. The contract reflects the operation you need to perform. Device.Net sends the request from the host to the device and receives the expected response. This should perform the operation on the device. Both the request and response are arrays of bytes (`byte[]`). This is the fundamental requirement to move forward. On your side, the device will receive some data, process it, and then send it back as the response to Device.Net. The contract specifies that given request _x_, the device will respond with response _y_.
+A Message Contract contains a request to the device and a response from the device. The contract reflects the operation you need to perform. Device.Net sends the request from the host to the device and receives the expected response. This should perform the operation on the device. Both the request and response are arrays of bytes (`byte[]`). This is the fundamental requirement to move forward. On your side, the device will receive some data, process it, and then send it back as the response to Device.Net. The contract specifies that given request _x_, the device will respond with response _y_. Use a tool like [usblyzer](http://www.usblyzer.com/misprints.htm) to capture the traffic between your device and the host.
 
 The response part must be a valid, thoroughly tested response from the device on your side. You must know that the device responds with the expected result when it receives the given request.
+
+_Note: if the protocol is USB, you need to specify which interface and pipe address to use. For example, does it use Bulk, Control Transfer, or interrupt?_
 
 > But, my device doesn't always send back the same response... 
 
