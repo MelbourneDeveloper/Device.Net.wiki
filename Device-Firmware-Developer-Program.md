@@ -74,6 +74,8 @@ In the example above, the test will fail if any of the data does not match the c
 
 Once I have this code and your device, I have what I need to investigate issues, but without this, I cannot move forward. 
 
+_Note: the test does not need to compile. If you need to add pretend APIs that are missing. That is fine. _
+
 ## Send Your Device
 Please send your device via a shipping service that delivers to post office boxes. I will send you the details of that for shipping purposes.
 
